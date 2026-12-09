@@ -1,0 +1,4 @@
+# Solo imagenes: nunca ejecutar scripts dentro de uploads
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+    Require all denied
+</FilesMatch>

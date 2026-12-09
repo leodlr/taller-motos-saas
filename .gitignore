@@ -1,0 +1,29 @@
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Dependencias y artefactos
+vendor/
+node_modules/
+
+# Configuración local y secretos
+.env
+*.local.php
+
+# Logs, respaldos, paquetes y temporales
+*.log
+respaldo*.sql
+*.tmp
+*.zip
+
+# Ignorar documentos de /docs excepto las capturas del prototipo
+/docs/*
+!/docs/capturas/
+
+# Fotos subidas por los usuarios (se conserva solo la estructura)
+/app/public/uploads/*/*
+!/app/public/uploads/*/.gitkeep

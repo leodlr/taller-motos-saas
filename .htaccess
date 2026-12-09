@@ -1,0 +1,8 @@
+# Despliegue en Apache/XAMPP: no exponer archivos internos del proyecto
+Options -Indexes
+<FilesMatch "\.(sql|md|yml|yaml|env|dockerfile)$">
+    Require all denied
+</FilesMatch>
+<Files "Dockerfile">
+    Require all denied
+</Files>

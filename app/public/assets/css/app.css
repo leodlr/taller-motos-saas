@@ -1,0 +1,74 @@
+/* ===== Taller Motos SaaS — estilos propios (sobre Bootstrap 5 local) ===== */
+:root {
+  --brand: #ff6a00;
+  --brand-dark: #d95900;
+  --ink: #1f2933;
+}
+
+body { background: #f4f6f9; color: var(--ink); }
+
+.navbar-brand { font-weight: 700; letter-spacing: .3px; }
+.navbar-brand::before {
+  content: ""; display: inline-block; width: .65rem; height: .65rem; margin-right: .5rem;
+  border-radius: 50%; background: var(--brand); vertical-align: middle;
+}
+.navbar .nav-link.active { color: #fff !important; border-bottom: 2px solid var(--brand); }
+
+.card { border: 0; border-radius: .75rem; box-shadow: 0 1px 3px rgba(16, 24, 40, .1); }
+.card.border-success { border: 1px solid var(--bs-success) !important; }
+.card.border-warning { border: 1px solid var(--bs-warning) !important; }
+.card.border-danger { border: 1px solid var(--bs-danger) !important; }
+.table thead.table-dark th { font-weight: 600; white-space: nowrap; }
+.table-hover > tbody > tr:hover > * { --bs-table-hover-bg: #fff3e8; }
+
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover, .btn-brand:focus { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+
+/* ----- Portal público ----- */
+.hero {
+  background: linear-gradient(135deg, #1f2933 0%, #323f4b 55%, #7b341e 130%);
+  color: #fff; border-radius: 1rem; padding: 3.25rem 1.75rem;
+}
+.hero h1 { font-weight: 800; }
+.hero .lead { color: #d9e2ec; }
+.feature-card .feature-icon {
+  width: 2.75rem; height: 2.75rem; border-radius: .75rem; display: inline-flex; align-items: center;
+  justify-content: center; background: #fff1e6; color: var(--brand-dark); font-weight: 700; font-size: 1.1rem;
+}
+.slug-preview { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+
+/* ----- Tarjetas KPI del panel ----- */
+.kpi { text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; display: block; }
+.kpi:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(16, 24, 40, .14); color: inherit; }
+.kpi .kpi-value { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.kpi .kpi-bar { height: 4px; border-radius: 4px 4px 0 0; }
+
+/* ----- Fotos con efecto hover zoom ----- */
+img.foto-zoom {
+  cursor: zoom-in; transition: transform .2s ease, box-shadow .2s ease;
+}
+img.foto-zoom:hover { transform: scale(1.12); box-shadow: 0 6px 16px rgba(0, 0, 0, .3); }
+.foto-zoom-pop {
+  position: fixed; z-index: 2000; pointer-events: none; opacity: 0; transform: scale(.85);
+  transition: opacity .15s ease, transform .15s ease; background: #fff; padding: 6px;
+  border-radius: .85rem; box-shadow: 0 14px 36px rgba(0, 0, 0, .38);
+}
+.foto-zoom-pop.show { opacity: 1; transform: scale(1); }
+.foto-zoom-pop img { display: block; max-width: 320px; max-height: 320px; border-radius: .6rem; }
+
+/* ----- Ficha del personal ----- */
+.profile-cover {
+  height: 110px; border-radius: .75rem .75rem 0 0;
+  background: linear-gradient(120deg, #1f2933 0%, #3e4c59 60%, var(--brand) 160%);
+}
+.profile-avatar { margin-top: -70px; }
+.profile-avatar img, .profile-avatar .avatar-initials { border: 5px solid #fff !important; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
+.profile-dl dt { color: #7b8794; font-weight: 500; font-size: .85rem; text-transform: uppercase; letter-spacing: .4px; }
+.profile-dl dd { margin-bottom: 1rem; }
+
+.avatar-initials { flex-shrink: 0; user-select: none; }
+
+@media print {
+  body { background: #fff; }
+  .card { box-shadow: none; border: 1px solid #ddd; }
+}
